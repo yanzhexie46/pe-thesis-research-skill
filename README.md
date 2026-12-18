@@ -38,7 +38,7 @@ git clone https://github.com/yanzhexie46/pe-thesis-research-skill .agents/skills
 
 ### DeepSeek Harness
 
-克隆仓库后，在 DeepSeek Harness 当前版本提供的插件/Skill 管理界面添加或导入含 `SKILL.md` 的目录，导入后确认 Skill 被识别且相对引用文件可读。**注意：本包尚未在 DeepSeek Harness 实机验证**，界面与导入路径可能随版本调整；若不支持直接导入外部目录，使用提示词包方式。
+克隆仓库后，在 DeepSeek Harness 当前版本提供的插件/Skill 管理界面添加或导入含 `SKILL.md` 的目录，导入后确认 Skill 被识别且相对引用文件可读。**已于 2026-12-18 实机试跑验证**（DeepSeek 4.1 Flash）：一句话请求可正确触发选题论证模块、追问约束条件、候选方向标注未经检索、伦理硬门提醒生效。界面与导入路径可能随版本调整；若不支持直接导入外部目录，使用提示词包方式。
 
 ### 通用 Agent：克隆后按需读取
 
