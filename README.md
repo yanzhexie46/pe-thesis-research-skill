@@ -1,0 +1,65 @@
+# pe-thesis-research-skill
+
+面向体育教育专业（040201）本科毕业论文的研究支持与质量控制工作流（Agent Skill），不是代写工具。首期支持选题论证、文献检索与核查、文献精读与证据卡、研究设计与开题审查，验证终点为研究设计审查与开题材料审查。
+
+仓库地址：https://github.com/yanzhexie46/pe-thesis-research-skill
+
+## 内容
+
+- `SKILL.md`：Agent Skill 入口与安全边界
+- `templates/`：四类研究产物空白模板
+- `docs/`：公开范围说明、数据契约、证据状态、AI 使用边界、错误反馈、样本规范、提示词包
+- `knowledge/`：最小专业知识与研究方法框架（去案例化）
+- `examples/sanitized/`：合成示例说明
+
+真实案例、实际题录、量表核查记录、文献全文和个人材料不属于本分发包。
+
+## 安装与使用
+
+安装前请阅读 `SKILL.md` 及其引用文件。
+
+### Muse
+
+将仓库克隆后放入项目的 `.agents/skills/pe-thesis-research-skill/`，或按 Muse 当前版本的 Skill 管理命令校验并启用：
+
+```bash
+git clone https://github.com/yanzhexie46/pe-thesis-research-skill
+```
+
+普通 Muse 网页/应用界面若无本地 Skill 导入入口，请使用下方提示词包方式，不要假设它会自动读取克隆目录。
+
+### Codex
+
+把 Skill 文件夹放到项目级 `.agents/skills/pe-thesis-research-skill/`，或用户级 `~/.agents/skills/pe-thesis-research-skill/`，保持 `SKILL.md` 与 `templates/`、`docs/`、`knowledge/` 在同一文件夹内。重新开始会话后，明确要求使用本 Skill。
+
+```bash
+git clone https://github.com/yanzhexie46/pe-thesis-research-skill .agents/skills/pe-thesis-research-skill
+```
+
+### DeepSeek Harness
+
+克隆仓库后，在 DeepSeek Harness 当前版本提供的插件/Skill 管理界面添加或导入含 `SKILL.md` 的目录，导入后确认 Skill 被识别且相对引用文件可读。**注意：本包尚未在 DeepSeek Harness 实机验证**，界面与导入路径可能随版本调整；若不支持直接导入外部目录，使用提示词包方式。
+
+### 通用 Agent：克隆后按需读取
+
+任何支持读取本地文件的 Agent 均可克隆本仓库，要求它先读 `SKILL.md`，再按请求读取对应模板、规范和知识文件。Agent 若不自动发现 Skill，直接在对话中说明使用本工作流并提供 `SKILL.md` 路径。
+
+```bash
+git clone https://github.com/yanzhexie46/pe-thesis-research-skill
+```
+
+### 豆包 / DeepSeek 网页或桌面端：提示词包兼容
+
+网页/桌面端没有本地 Skill 导入时，按 `docs/PROMPT-PACK.md` 把任务说明、对应模块规范和所需模板复制到平台的自定义指令/提示词功能，或粘贴到新会话。每次只提供当前任务必要的模板与脱敏材料；不承诺自动发现、跨会话持久化或文件读写。敏感个人材料和文献全文不要粘贴到未获授权的平台。
+
+## 输出与证据规则
+
+产物使用 Markdown + YAML frontmatter；证据状态按书目存在性、主张支持度、量表适用性分别记录为 `VERIFIED`、`PENDING` 或 `REJECTED`。伦理条件未获人工确认时，不进入涉及未成年人或个人数据的招募、干预和正式采集。完整规则见 `SKILL.md` 与 `docs/`。
+
+## 数据与隐私
+
+本仓库只提供通用工作流、规范、空模板、知识框架和合成示例。个人材料、原始数据、授权文件和文献全文 PDF 不应进入仓库；不要把含身份信息的材料提交至 Git 或上传给未经批准的平台。
+
+## 许可证
+
+MIT，见 `LICENSE`。第三方题录、量表题本等不因本仓库采用 MIT 而获得再分发授权；本包不包含实际样本记录与量表题本。
