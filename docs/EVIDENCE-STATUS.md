@@ -17,3 +17,13 @@
 ## 核查记录字段
 
 每条记录至少含：对象类型、对象/主张 ID、用途、状态、来源、原文定位、核查人、核查日期、备注。核心定义与量表依据必须有页码、段落或表格定位。缺少全文时标 PENDING；不得把数据库未检索到直接作为文献不存在的证明。
+
+## 与材料处理进度独立
+
+材料枚举及迁移规则见 `DATA-CONTRACT.md`。status 是产物工作状态，material_status 是逐文献处理进度，verified_level/对象状态是证据可信度，三者互不替代。任务书提及的 UNVERIFIED、AUTHOR_INPUT_NEEDED 在本仓库不新增为证据枚举：未核实映射为 PENDING，需要学生补材料写 responsible 与 next_action，保留既有三态。
+
+FULLTEXT_RECEIVED 不自动 VERIFIED；FULLTEXT_REVIEWED 也不证明每条主张已核实。VERIFIED 必须逐对象留来源、真实定位、核查人及日期。模型记忆、搜索摘要或相似题名不足。全文缺失仍可依据正式来源核查书目存在性，正文主张保持 PENDING。来源与版本、关键数值单独列核查对象；中文自动接口查不到进入人工队列，不据此 REJECTED。
+
+## 字段核查五态（V1.0.1）
+
+见 `DATA-CONTRACT.md` 与 SR 字段表。VERIFIED 指该字段有足够直接依据；PARTIAL 指只确认部分内容；PENDING 指尚未核到；CONFLICT 指依据之间不一致；NOT_APPLICABLE 须写明原因。只有作者摘要时可核到摘要字面报告，但全文研究结果字段至多 PARTIAL，具体正文主张仍 PENDING。搜索摘要不能核查全文结果。字段核查保留每个来源的原始值、定位、日期与人；冲突未解决前禁止覆盖、自动合并或提升对应对象状态。书目已核实不证明研究质量、结论可信度或权限。
