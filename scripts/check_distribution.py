@@ -11,8 +11,9 @@ from release_tools import public_path
 
 
 def distribution(root):
-    return sorted(p for p in root.rglob('*') if p.is_file()
-                  and '.git' not in p.parts and public_path(p.relative_to(root).as_posix()))
+    return sorted((p for p in root.rglob('*') if p.is_file()
+                  and '.git' not in p.parts and public_path(p.relative_to(root).as_posix())),
+                  key=lambda p:p.relative_to(root).as_posix())
 
 
 def manifest(root):

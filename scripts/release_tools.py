@@ -26,6 +26,12 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def inventory(root):
+    # Clone metadata is explicitly outside the distribution. Never remove it.
+    return [p for p in root.rglob('*') if p.is_file()
+            and p.relative_to(root).parts[0] != '.git']
+
+
 def safe_name(name):
     p = PurePosixPath(name)
     if (not name or '\\' in name or ':' in name or p.is_absolute()
@@ -173,7 +179,8 @@ def verify(root, online=False, repository=None, tag=None, asset_name=None, remot
     root=Path(root)
     result=dict(local_status='PENDING', release_identity='PENDING', states=[],
                 missing=[], modified=[], extra=[], matched=[], claimed_source_commit=None,
-                claimed_tag=None, message='本地文件校验未通过，远程发行身份尚未验证')
+                claimed_tag=None, excluded_metadata=['.git'] if (root/'.git').exists() else [],
+                message='本地文件校验未通过，远程发行身份尚未验证')
     try:
         manifest=read_manifest(root)
         result.update(claimed_source_commit=manifest['source_commit'], claimed_tag=manifest.get('tag'))
@@ -187,8 +194,8 @@ def verify(root, online=False, repository=None, tag=None, asset_name=None, remot
                 data=p.read_bytes()
                 target='matched' if len(data)==item['bytes'] and digest(data)==item['sha256'] else 'modified'
                 result[target].append(item['path'])
-        result['extra']=sorted(p.relative_to(root).as_posix() for p in root.rglob('*')
-                               if p.is_file() and p.relative_to(root).as_posix() not in expected|{'MANIFEST.json'})
+        result['extra']=sorted(p.relative_to(root).as_posix() for p in inventory(root)
+                               if p.relative_to(root).as_posix() not in expected|{'MANIFEST.json'})
         version=(root/'VERSION').read_text(encoding='utf-8').strip()
         if version!=manifest['version']:
             result['modified'].append('VERSION/manifest conflict')
@@ -224,7 +231,7 @@ def sync(package, target, backup=None, replace=False):
             raise ValueError('unsafe or occupied backup path')
         if any(p.is_symlink() for p in target.rglob('*')):raise ValueError('install contains symlink')
         expected={f['path'] for f in read_manifest(package)['files']}|{'MANIFEST.json'}
-        if any(p.relative_to(target).as_posix() not in expected for p in target.rglob('*') if p.is_file()):
+        if any(p.relative_to(target).as_posix() not in expected for p in inventory(target)):
             raise ValueError('unknown target files; preserve and resolve manually')
         shutil.copytree(target,backup)
     target.mkdir(parents=True,exist_ok=True)

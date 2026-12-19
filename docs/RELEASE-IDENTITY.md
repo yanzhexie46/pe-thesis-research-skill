@@ -19,7 +19,7 @@ python scripts/release_tools.py verify ../candidate-unique
 
 ## 校验与信任边界
 
-`verify DIRECTORY`逐项输出missing/modified/extra/matched、清单声称的commit/tag。额外文件也会导致本地校验不通过，不静默忽略。路径越界、重复路径、符号链接或缺必要字段拒绝。未联网或无tag/Release时输出“本地文件校验通过，远程发行身份尚未验证”，身份PENDING。
+`verify DIRECTORY`逐项输出missing/modified/extra/matched、清单声称的commit/tag。额外文件也会导致本地校验不通过，不静默忽略；唯一元数据例外是已声明排除的根目录.git，输出excluded_metadata并原样保留，不纳入分发内容匹配。路径越界、重复路径、符号链接或缺必要字段拒绝。未联网或无tag/Release时输出“本地文件校验通过，远程发行身份尚未验证”，身份PENDING。
 
 正式发布后可使用：
 

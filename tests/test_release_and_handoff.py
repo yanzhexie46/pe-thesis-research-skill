@@ -80,6 +80,15 @@ class ReleaseTests(unittest.TestCase):
             (target/'user.txt').write_text('synthetic user material',encoding='utf-8')
             with self.assertRaises(ValueError):release.sync(self.root,target,Path(t)/'backup',True)
             self.assertTrue((target/'user.txt').exists())
+    def test_clone_metadata_is_explicitly_excluded_and_preserved(self):
+        with tempfile.TemporaryDirectory() as t:
+            target=Path(t)/'install';release.sync(self.root,target)
+            (target/'.git').mkdir();(target/'.git/HEAD').write_text('synthetic metadata',encoding='utf-8')
+            r=release.sync(self.root,target,Path(t)/'backup',True)
+            self.assertEqual(r['local_status'],'MATCHED')
+            self.assertEqual(r['excluded_metadata'],['.git'])
+            self.assertEqual((target/'.git/HEAD').read_text(),'synthetic metadata')
+            self.assertTrue((Path(t)/'backup/.git/HEAD').exists())
     def test_remote_chain_simulation_including_asset_content(self):
         self.m['tag']='v1.0.1'
         (self.root/'MANIFEST.json').write_text(json.dumps(self.m),encoding='utf-8')
