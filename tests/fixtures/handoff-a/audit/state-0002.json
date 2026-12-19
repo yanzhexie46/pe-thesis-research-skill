@@ -1,0 +1,39 @@
+{
+  "managed_by": "pe-thesis-project-handoff-v1",
+  "revision": 2,
+  "current": "研究基础-v02.md",
+  "versions": {
+    "研究基础-v01.md": {
+      "version": "v01",
+      "version_state": "VOID",
+      "review_state": "PENDING_REVIEW",
+      "supersedes": null,
+      "sha256": "73743b9985ef1fb6c079e841bb7add23c4d4668c0dd25a824135d33ab239729d"
+    },
+    "研究基础-v02.md": {
+      "version": "v02",
+      "version_state": "CURRENT",
+      "review_state": "PENDING_REVIEW",
+      "supersedes": "研究基础-v01.md",
+      "sha256": "fae375be7a7ddef41c25618ca2d1427e2b72cba6cc115862bd678c0f84b45f06"
+    }
+  },
+  "project": "合成初中体育研究",
+  "phase": "文献整理",
+  "phase_status": "进行中",
+  "completed": [
+    "已整理本轮材料"
+  ],
+  "confirmed": [
+    "研究对象为初中生"
+  ],
+  "pending": [
+    "学习投入工具版本待核"
+  ],
+  "blocked": [
+    "正式调查许可未确认"
+  ],
+  "next_action": "请核对新提供PDF的封面题名。",
+  "audit_entry": "审计说明.md",
+  "updated_at": "2026-12-19T14:36:28.525665+00:00"
+}

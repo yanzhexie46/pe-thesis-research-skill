@@ -1,0 +1,39 @@
+{
+  "managed_by": "pe-thesis-project-handoff-v1",
+  "revision": 2,
+  "current": "审阅整理-v02.md",
+  "versions": {
+    "初步整理-v01.md": {
+      "version": "v01",
+      "version_state": "SUPERSEDED",
+      "review_state": "PENDING_REVIEW",
+      "supersedes": null,
+      "sha256": "bde8a467c4ea88730f7aa99ad158434678d50fc17dcea20ac938be956e08f74b"
+    },
+    "审阅整理-v02.md": {
+      "version": "v02",
+      "version_state": "CURRENT",
+      "review_state": "PENDING_REVIEW",
+      "supersedes": "初步整理-v01.md",
+      "sha256": "03868633d1d7afd644269d9db6cc79e6fc10096fffee1d6374ebf168f52f64c8"
+    }
+  },
+  "project": "合成初中课堂研究",
+  "phase": "研究基础审阅",
+  "phase_status": "进行中",
+  "completed": [
+    "已区分教学现状和投入问题"
+  ],
+  "confirmed": [
+    "初中课堂现状方向"
+  ],
+  "pending": [
+    "投入部分是否保留"
+  ],
+  "blocked": [
+    "正式调查许可未核"
+  ],
+  "next_action": "请向导师确认是否保留学习投入部分。",
+  "audit_entry": "资料索引.md",
+  "updated_at": "2026-12-19T14:37:53.863019+00:00"
+}
