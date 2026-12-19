@@ -4,6 +4,18 @@
 
 仓库地址：https://github.com/yanzhexie46/pe-thesis-research-skill
 
+## 一键开始（豆包 / GPT 移动端等无 Skill 环境）
+
+这类平台不会自动运行 Skill。复制下面这段发到新对话，它就会按流程一步步带你走：
+
+> 请按这个仓库的工作流辅助我做体育教育本科毕业论文开题：
+> https://github.com/yanzhexie46/pe-thesis-research-skill
+> 先读 README.md 和 SKILL.md，读不到就直说、不要假装读过，我再把文件发你。
+> 读完不要直接写开题报告。先一次问我一个问题，依次确认：专业与专项、想研究的学段和项目、实习学校与可用班级/样本、导师和学校的要求、已有材料、完成时间。
+> 信息没确认前不许替我编造：未核实的文献和量表标 PENDING，样本、伦理等没落实的标 BLOCKED。
+> 每完成一个阶段（选题论证→文献检索核查→证据卡→研究设计与开题审查）就停下来，告诉我本阶段产出、已确认项、PENDING/BLOCKED 项、下一步需要我提供什么，等我说「继续」再往下。
+> 现在从第一个问题开始。
+
 ## 内容
 
 - `SKILL.md`：Agent Skill 入口与安全边界
@@ -47,6 +59,19 @@ git clone https://github.com/yanzhexie46/pe-thesis-research-skill .agents/skills
 ```bash
 git clone https://github.com/yanzhexie46/pe-thesis-research-skill
 ```
+
+### WorkBuddy
+
+WorkBuddy 支持上传 ZIP 技能包（压缩包顶层须直接是 `SKILL.md`）。两种装法：
+
+1. **上传 ZIP**：在仓库页面点 Code → Download ZIP，解压后进入文件夹内部，全选所有文件重新压缩为 ZIP（解开第一眼能看到 `SKILL.md`，不要多套一层文件夹），然后在 WorkBuddy 左侧「专家·技能·连接器」→「上传技能」选择该 ZIP。
+2. **手动放置**：把仓库文件夹复制到 `~/.workbuddy/skills/pe-thesis-research-skill/`（Windows 为 `%USERPROFILE%\.workbuddy\skills\`，海外版为 `~/.workbuddy-ai/skills/`），重启 WorkBuddy 后在技能管理里确认已启用。
+
+装完新建会话（旧会话不加载新技能），说「帮我做开题」应进入向导访谈，而不是直接交稿。
+
+### GPT / Kimi / 通义等聊天型平台
+
+没有 Skill 导入入口的聊天平台，用上方「一键开始」提示词：复制发到新对话，模型能联网读仓库就自己读，读不到就把 `SKILL.md` 文件发给它。提示词里「读不到就直说、不要假装读过」不要删。
 
 ### 豆包 / DeepSeek 网页或桌面端：提示词包兼容
 
