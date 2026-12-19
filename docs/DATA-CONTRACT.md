@@ -72,3 +72,11 @@ checked_by: ""
 | 量表版本 | `instrument_id`（I-001 等），同量表的不同版本独立编号，关联开发/修订 ref_id；旧工具名称不能推导版本。 |
 
 `access_status`：ACCESSIBLE、SEARCH_ONLY、LOGIN_REQUIRED、NETWORK_ERROR、TEMPORARILY_UNAVAILABLE、UNKNOWN。只描述某平台某会话实际访问情况，附日期和依据；不推导材料状态。筛选、相关性、研究质量、对象证据三态、字段核查、材料状态、版权/许可、覆盖状态相互独立。新 ID 为项目内部编号，不是出版标识；跨项目导入须保留原 ID 及命名空间，避免碰撞。所有关联可按模板手工维护，不要求数据库。
+
+## 学生入口及发行身份扩展
+
+不改变原四类产物、五个frontmatter字段或证据三态。学生入口是可选的项目导航层；`project-state.json`记录`version_state`（CURRENT/HISTORICAL/SUPERSEDED/VOID/DRAFT）和`review_state`（PENDING_REVIEW），不写入证据status。CURRENT仅表示工作指针，非CONFIRMED或VERIFIED。旧材料未记录导航状态记not_recorded，不要求强制迁移。
+
+阶段状态另用未开始/进行中/已完成/受阻，不覆盖文档工作状态。更新使用显式旧指针expected_current、替代链supersedes、内容指纹和追加审计快照，消费者拒绝作废或内容变更的当前项。规则见[学生入口](STUDENT-ENTRY.md)。
+
+版本号由VERSION单源提供；MANIFEST.md保留相对路径/字节数/SHA-256兼容表。候选包在Git之外生成MANIFEST.json，记录源码提交/tag/构建时刻/排除范围和完整文件列表；避免清单自嵌其尚未存在的提交SHA。源码提交和分发资产指纹不是同一个字段；完整发行链未核前身份为PENDING，见[发行身份](RELEASE-IDENTITY.md)。

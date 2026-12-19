@@ -98,3 +98,11 @@ MIT，见 `LICENSE`。第三方题录、量表题本等不因本仓库采用 MIT
 ## V1.0.1 变更日志
 
 新增需求矩阵、计划/执行检索日志、统一筛选与相关性、稳定 Literature ID（沿用 ref_id）、文件/字段级核查、结构化精读记录、[综述论点与引文双向核对](docs/LITERATURE-SYNTHESIS.md)。补充访问状态、量表版本、OCR 分流、迭代停止与覆盖规则。原四模板和证据三态保留，新字段按需渐进采用。详细测试与复现方法见 `docs/LITERATURE-TESTS.md`。
+
+## 发行候选核验与学生成果入口
+
+当前版本号只读根目录`VERSION`；本地版本不等于正式发行认证。T06提供干净Git提交构建、完整安装清单校验、远程链只读验证与备份同步，见[发行身份](docs/RELEASE-IDENTITY.md)。未建立正式tag/Release资产链时明确PENDING，不自动发布。
+
+T08在[学生入口](docs/STUDENT-ENTRY.md)集中展示当前阶段/成果、待核与受阻事项和唯一下一步，旧证据不迁移、不覆盖。命令工具只更新导航指针，证据三态与既有四类模板保持兼容。
+
+开发回归：`python -m unittest discover -s tests -v`，然后`python scripts/check_distribution.py`。T07合成输入与独立原始输出、答案键及人工核对在`tests/`，不得用于真实论文证据；复测说明见[收尾测试记录](docs/CLOSURE-TESTS.md)。

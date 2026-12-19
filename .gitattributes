@@ -1,0 +1,5 @@
+* text=auto eol=lf
+tests/fixtures/** -text
+tests/expected/** -text
+tests/results/** -text
+tests/** whitespace=cr-at-eol
