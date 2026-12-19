@@ -60,6 +60,19 @@ git clone https://github.com/yanzhexie46/pe-thesis-research-skill .agents/skills
 git clone https://github.com/yanzhexie46/pe-thesis-research-skill
 ```
 
+### WorkBuddy
+
+WorkBuddy 支持上传 ZIP 技能包（压缩包顶层须直接是 `SKILL.md`）。两种装法：
+
+1. **上传 ZIP**：在仓库页面点 Code → Download ZIP，解压后进入文件夹内部，全选所有文件重新压缩为 ZIP（解开第一眼能看到 `SKILL.md`，不要多套一层文件夹），然后在 WorkBuddy 左侧「专家·技能·连接器」→「上传技能」选择该 ZIP。
+2. **手动放置**：把仓库文件夹复制到 `~/.workbuddy/skills/pe-thesis-research-skill/`（Windows 为 `%USERPROFILE%\.workbuddy\skills\`，海外版为 `~/.workbuddy-ai/skills/`），重启 WorkBuddy 后在技能管理里确认已启用。
+
+装完新建会话（旧会话不加载新技能），说「帮我做开题」应进入向导访谈，而不是直接交稿。
+
+### GPT / Kimi / 通义等聊天型平台
+
+没有 Skill 导入入口的聊天平台，用上方「一键开始」提示词：复制发到新对话，模型能联网读仓库就自己读，读不到就把 `SKILL.md` 文件发给它。提示词里「读不到就直说、不要假装读过」不要删。
+
 ### 豆包 / DeepSeek 网页或桌面端：提示词包兼容
 
 网页/桌面端没有本地 Skill 导入时，按 `docs/PROMPT-PACK.md` 把任务说明、对应模块规范和所需模板复制到平台的自定义指令/提示词功能，或粘贴到新会话。每次只提供当前任务必要的模板与脱敏材料；不承诺自动发现、跨会话持久化或文件读写。敏感个人材料和文献全文不要粘贴到未获授权的平台。
