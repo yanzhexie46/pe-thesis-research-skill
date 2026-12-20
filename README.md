@@ -64,7 +64,7 @@ git clone https://github.com/yanzhexie46/pe-thesis-research-skill
 
 WorkBuddy 支持上传 ZIP 技能包（压缩包顶层须直接是 `SKILL.md`）。两种装法：
 
-1. **上传 ZIP**：在仓库页面点 Code → Download ZIP，解压后进入文件夹内部，全选所有文件重新压缩为 ZIP（解开第一眼能看到 `SKILL.md`，不要多套一层文件夹），然后在 WorkBuddy 左侧「专家·技能·连接器」→「上传技能」选择该 ZIP。
+1. **上传正式版 ZIP（推荐）**：下载 [v1.0.1 正式版资产](https://github.com/yanzhexie46/pe-thesis-research-skill/releases/download/v1.0.1/pe-thesis-research-skill-v1.0.1.zip)（顶层即 `SKILL.md`，无需解压重打包），在 WorkBuddy 左侧「专家·技能·连接器」→「上传技能」选择该 ZIP。发行页：[Release v1.0.1](https://github.com/yanzhexie46/pe-thesis-research-skill/releases/tag/v1.0.1)。
 2. **手动放置**：把仓库文件夹复制到 `~/.workbuddy/skills/pe-thesis-research-skill/`（Windows 为 `%USERPROFILE%\.workbuddy\skills\`，海外版为 `~/.workbuddy-ai/skills/`），重启 WorkBuddy 后在技能管理里确认已启用。
 
 装完新建会话（旧会话不加载新技能），说「帮我做开题」应进入向导访谈，而不是直接交稿。
@@ -101,7 +101,7 @@ MIT，见 `LICENSE`。第三方题录、量表题本等不因本仓库采用 MIT
 
 ## 发行候选核验与学生成果入口
 
-当前版本号只读根目录`VERSION`；本地版本不等于正式发行认证。T06提供干净Git提交构建、完整安装清单校验、远程链只读验证与备份同步，见[发行身份](docs/RELEASE-IDENTITY.md)。未建立正式tag/Release资产链时明确PENDING，不自动发布。
+当前正式版为 **v1.0.1**（[Release](https://github.com/yanzhexie46/pe-thesis-research-skill/releases/tag/v1.0.1)，资产 SHA-256 `e080577a488515a1090fb5de9d732bbe132b74100361ec8a275c7a66181ce48d`），已通过完整发行链及安装快照核对。版本号只读根目录 `VERSION`；本地版本不等于正式发行认证。T06 提供干净 Git 提交构建、完整安装清单校验、远程链只读验证与备份同步，见[发行身份](docs/RELEASE-IDENTITY.md)。新版本未建立正式 tag/Release 资产链时明确 PENDING，不自动发布。
 
 T08在[学生入口](docs/STUDENT-ENTRY.md)集中展示当前阶段/成果、待核与受阻事项和唯一下一步，旧证据不迁移、不覆盖。命令工具只更新导航指针，证据三态与既有四类模板保持兼容。
 
