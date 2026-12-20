@@ -21,4 +21,8 @@
 
 自动化离线网络/远程响应是明确的测试替身，真实仓库没有tag/Release时仍为PENDING。测试通过不授权合并、创建tag或发布Release；这些由维护者决定。候选分发不包括tests/与答案键，实际使用Skill不应被答案键污染。
 
+## 追加边界回归
+
+三项经修复前失败、修复后通过的实际回归见`tests/results/boundary-regression.json`：候选.git不复制且目标.git保持原值；在线发行PENDING退出2而显式本地verify可退出0；audit目录外链（Windows为真实junction、Linux为符号链接）拒绝且项目外不写文件。该轮套件共25项，既有历史22项记录保留。实际Windowsjunction测试在本地需要允许创建联接的执行环境；不能把无法创建测试链接当作漏洞已验证通过。
+
 运行`python scripts/check_distribution.py --write-manifest`更新旧格式清单后必须再检查。候选包须从已提交干净源码构建。独立Agent行为输出不是自动化单元测试，单元测试通过也不代表所有A1—A5数据库真实操作已经在新版重跑。

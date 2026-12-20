@@ -1,0 +1,12 @@
+{
+  "scope": "synthetic filesystem and CLI regression; no real study data",
+  "previous_source_commit": "f76ccacb005c299c003f9016acc1b7a4bfae08ed",
+  "reproduced_before_fix": [
+    {"id": "T06-SYNC-GIT", "result": "FAIL", "test": "test_package_git_metadata_never_overwrites_target_or_enters_fresh_install"},
+    {"id": "T06-ONLINE-EXIT", "result": "FAIL", "test": "test_online_cli_pending_is_nonzero_but_explicit_local_verify_succeeds"},
+    {"id": "T08-AUDIT-LINK", "result": "FAIL", "test": "test_external_audit_directory_link_rejected_before_any_write"}
+  ],
+  "after_fix": {"tests": 25, "failures": 0, "errors": 0, "platform": "Windows, Python 3.12; real directory junction"},
+  "test_environment_note": "Initial sandbox could not create a junction; rerun in an authorized execution context reproduced all three failures before applying fixes.",
+  "release_identity": "PENDING; no official tag or Release created"
+}

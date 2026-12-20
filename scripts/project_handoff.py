@@ -27,10 +27,12 @@ def inside(root,name):
 
 def load(root):
     root=Path(root)
-    if not (root/'project-state.json').exists():
-        if (root/'CURRENT.md').exists():raise ValueError('unmanaged CURRENT.md: do not overwrite')
+    state_file=inside(root,'project-state.json')
+    entry_file=inside(root,'CURRENT.md')
+    if not state_file.exists():
+        if entry_file.exists():raise ValueError('unmanaged CURRENT.md: do not overwrite')
         return dict(managed_by=OWNER,revision=0,current=None,versions={})
-    state=json.loads((root/'project-state.json').read_text(encoding='utf-8'))
+    state=json.loads(state_file.read_text(encoding='utf-8'))
     if state.get('managed_by')!=OWNER:raise ValueError('unmanaged state file')
     return state
 
@@ -89,6 +91,8 @@ def update(root, request):
     for key in ['completed','confirmed','pending','blocked']:
         if not isinstance(request.get(key),list) or not all(isinstance(v,str) for v in request[key]):
             raise ValueError('explicit list required: '+key)
+    # Resolve the output directory before any write, not just input artifacts.
+    audit=inside(root,'audit')
     artifact=inside(root,request['artifact'])
     if not artifact.is_file() or not inside(root,request['audit_entry']).is_file():
         raise ValueError('artifact/audit entry absent')
@@ -113,8 +117,8 @@ def update(root, request):
         sha256=hashlib.sha256(artifact.read_bytes()).hexdigest())
     state.update({k:request[k] for k in ['project','phase','phase_status','completed','confirmed','pending','blocked','next_action','audit_entry']})
     state.update(current=name,revision=state['revision']+1,updated_at=datetime.now(timezone.utc).isoformat())
-    audit=root/'audit';audit.mkdir(exist_ok=True)
-    snapshot=audit/f'state-{state["revision"]:04d}.json'
+    snapshot=inside(root,f'audit/state-{state["revision"]:04d}.json')
+    audit.mkdir(exist_ok=True)
     payload=json.dumps(state,ensure_ascii=False,indent=2)+'\n'
     with snapshot.open('x',encoding='utf-8') as f:f.write(payload)
     # State is authoritative; each replacement is atomic. Never touches user artifacts.

@@ -29,6 +29,8 @@ python scripts/release_tools.py verify INSTALL --online --repository OWNER/REPO 
 
 远程只读HTTPS GitHub API：确认源码commit存在；解析轻量/注解tag对应提交；核实已发布Release和资产名；校验GitHub资产digest与实际ZIP字节；ZIP完整文件集合及每个文件须与安装快照一致（含MANIFEST.json）。缺摘要/未发布/网络失败/版本冲突均PENDING。本地自写证明文件不能认证发行。远程调用无账号令牌输入；不保证受限网络可访问。测试里的远程模拟只证明代码分支，不是本仓库真实发行认证。
 
+CLI退出码：`verify DIRECTORY`明确只校验本地，MATCHED返回0、不匹配返回1；`verify --online`要求完整发行认证，仍PENDING返回2（不能被自动化当通过），仅RELEASE_IDENTITY_VERIFIED返回0。build/sync返回0仅表示相应本地构建/复制操作完成，不代表发行认证。
+
 成功链依次含SOURCE_COMMIT_CONFIRMED、TAG_CONFIRMED、RELEASE_ASSET_CONFIRMED，以及本地MANIFEST_MATCHED、INSTALLED_SNAPSHOT_MATCHED，最后才RELEASE_IDENTITY_VERIFIED。只有五文件局部匹配时不能输出全包MATCHED。Release不存在时保持PENDING，不追溯创建tag或Release来美化历史。
 
 ## 安装同步
@@ -39,6 +41,8 @@ python scripts/release_tools.py sync PACKAGE EXISTING_INSTALL --replace-existing
 ```
 
 已有安装必须经用户授权覆盖，指定全新备份路径。先核候选完整性及目标未知文件；目标有不在新包中的文件则停止，不删除用户资料。全部旧安装先复制备份，再复制新包，结束做完整verify。目标和包/备份重叠、符号链接、已占用备份路径拒绝。复制中断保留备份，暂停人工恢复，不能宣称成功；重新开会话验证新Skill加载，文件同步不代表当前会话已经重新加载。
+
+同步只复制MANIFEST.json列出的公开文件及MANIFEST.json本身。即使候选目录来自Git clone并带.git，也不复制候选Git元数据；新安装不带入.git，已有安装的.git仅在备份后原样保留，不能被候选覆盖。
 
 ## 发布门槛
 

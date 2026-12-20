@@ -235,11 +235,12 @@ def sync(package, target, backup=None, replace=False):
             raise ValueError('unknown target files; preserve and resolve manually')
         shutil.copytree(target,backup)
     target.mkdir(parents=True,exist_ok=True)
-    for p in package.rglob('*'):
-        if p.is_file():
-            to=target/p.relative_to(package)
-            to.parent.mkdir(parents=True,exist_ok=True)
-            shutil.copy2(p,to)
+    # Copy only verified distribution entries, not arbitrary source metadata.
+    names=[item['path'] for item in read_manifest(package)['files']]+['MANIFEST.json']
+    for name in names:
+        to=target/name
+        to.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copy2(package/name,to)
     checked=verify(target)
     if checked['local_status']!='MATCHED':raise ValueError('installed verification failed; backup preserved')
     return checked
@@ -259,6 +260,8 @@ def main():
         elif args.command=='verify':result=verify(args.directory,args.online,args.repository,args.tag,args.asset)
         else:result=sync(args.package,args.target,args.backup,args.replace_existing)
         print(json.dumps(result,ensure_ascii=False,indent=2))
+        if args.command=='verify' and args.online and result['release_identity']!='RELEASE_IDENTITY_VERIFIED':
+            return 2
         return 0 if result.get('local_status','MATCHED')=='MATCHED' else 1
     except (OSError,ValueError,subprocess.CalledProcessError) as e:
         print(json.dumps(dict(error=type(e).__name__,message=str(e)),ensure_ascii=False))

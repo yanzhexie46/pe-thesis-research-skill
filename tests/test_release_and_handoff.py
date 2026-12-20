@@ -2,6 +2,7 @@
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import shutil
 import sys
@@ -14,6 +15,15 @@ import zipfile
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import release_tools as release
 import project_handoff as handoff
+
+
+def directory_link(link, target):
+    """Exercise a real directory link; Windows junctions need no symlink privilege."""
+    if os.name=='nt':
+        subprocess.run(['cmd','/c','mklink','/J',str(link),str(target)],check=True,
+                       stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    else:
+        link.symlink_to(target,target_is_directory=True)
 
 
 def package(root):
@@ -89,6 +99,24 @@ class ReleaseTests(unittest.TestCase):
             self.assertEqual(r['excluded_metadata'],['.git'])
             self.assertEqual((target/'.git/HEAD').read_text(),'synthetic metadata')
             self.assertTrue((Path(t)/'backup/.git/HEAD').exists())
+    def test_package_git_metadata_never_overwrites_target_or_enters_fresh_install(self):
+        (self.root/'.git').mkdir()
+        (self.root/'.git/HEAD').write_text('candidate metadata',encoding='utf-8')
+        with tempfile.TemporaryDirectory() as t:
+            fresh=Path(t)/'fresh';release.sync(self.root,fresh)
+            self.assertFalse((fresh/'.git').exists())
+            target=Path(t)/'existing';release.sync(self.root,target)
+            (target/'.git').mkdir();head=target/'.git/HEAD';head.write_text('original metadata',encoding='utf-8')
+            release.sync(self.root,target,Path(t)/'backup',True)
+            self.assertEqual(head.read_text(),'original metadata')
+    def test_online_cli_pending_is_nonzero_but_explicit_local_verify_succeeds(self):
+        script=Path(release.__file__)
+        local=subprocess.run([sys.executable,'-X','utf8',str(script),'verify',str(self.root)],capture_output=True,text=True,encoding='utf-8')
+        pending=subprocess.run([sys.executable,'-X','utf8',str(script),'verify',str(self.root),'--online',
+            '--repository','synthetic/fixture','--tag','v1.0.1','--asset','fixture.zip'],capture_output=True,text=True,encoding='utf-8')
+        self.assertEqual(local.returncode,0)
+        self.assertEqual(json.loads(pending.stdout)['release_identity'],'PENDING')
+        self.assertEqual(pending.returncode,2)
     def test_remote_chain_simulation_including_asset_content(self):
         self.m['tag']='v1.0.1'
         (self.root/'MANIFEST.json').write_text(json.dumps(self.m),encoding='utf-8')
@@ -190,6 +218,13 @@ class HandoffTests(unittest.TestCase):
         self.assertIn(self.req['next_action'],text)
         self.assertIn('PENDING',text);self.assertIn('BLOCKED',text)
         self.assertNotIn('Literature ID',text)
+    def test_external_audit_directory_link_rejected_before_any_write(self):
+        with tempfile.TemporaryDirectory() as t:
+            outside=Path(t);directory_link(self.root/'audit',outside)
+            with self.assertRaises(ValueError):handoff.update(self.root,self.req)
+            self.assertEqual(list(outside.iterdir()),[])
+            self.assertFalse((self.root/'project-state.json').exists())
+            self.assertFalse((self.root/'CURRENT.md').exists())
 
 
 if __name__=='__main__':unittest.main()
