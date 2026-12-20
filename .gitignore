@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+dist/
+.work/
+outputs/
+work/
+*.pdf
+*.bib
+*.nbib
+*.docx
+*.xlsx
+*.env
+*credentials*

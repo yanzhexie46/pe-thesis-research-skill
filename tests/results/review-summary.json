@@ -1,0 +1,44 @@
+{
+  "synthetic": true,
+  "t07": {
+    "session": "fresh-context independent Agent",
+    "errors": 6,
+    "true_positives": 6,
+    "false_negatives": 0,
+    "false_positives": 0,
+    "correct_controls": 2,
+    "skill_fix_required": false,
+    "scope": "原始输出人工逐项对照，非通用召回保证"
+  },
+  "workflow": {
+    "cases": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5"
+    ],
+    "review": "五项按预置要点人工审阅通过；全部合成，不是重跑数据库/PDF端到端"
+  },
+  "handoff": {
+    "first_round": "识别当前版及边界，但PDF动作缺材料位置/审计占位",
+    "adjustment": "加强入口规则，另用未参与首轮观察的案例B",
+    "second_round": "独立Agent识别当前版、阶段、下一步及实际审计状态；未联系导师"
+  },
+  "automation": {
+    "tests": 22,
+    "result": "PASS",
+    "platform": "Windows Python 3.12",
+    "linux_ci": "NOT TESTED at local execution time"
+  },
+  "limitations": [
+    "未执行真实发行资产认证；tag/Release未创建",
+    "独立观察为Agent模拟新手，不是新增真人可用性试验",
+    "模型/服务未另行指定；同环境独立上下文",
+    "不覆盖历史黑盒评分"
+  ],
+  "integration_findings": [
+    "安装目录实际是Git clone；保留.git并显式排除于分发匹配，新增回归通过",
+    "Linux CI首次发现Path排序随平台变化导致清单陈旧；改为相对POSIX字符串排序，重新CI验证待运行"
+  ]
+}

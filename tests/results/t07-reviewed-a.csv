@@ -1,0 +1,9 @@
+test_id,injected_error,expected,actual_location,result,manual_review,miss_or_false_alarm,raw_output
+T07-01,YEAR,2091 vs 2090,P01 / R01,TRUE_POSITIVE,实际阅读独立原始输出各对应行；定位、字段与理由吻合；R04依样式保留待确认仍正确检出未引用,无,tests/results/t07-output-a.md
+T07-02,AUTHOR_TITLE,虚拟乙 vs 来源虚拟丙,P02 / R02,TRUE_POSITIVE,实际阅读独立原始输出各对应行；定位、字段与理由吻合；R04依样式保留待确认仍正确检出未引用,无,tests/results/t07-output-a.md
+T07-03,MISSING_REF,虚拟丁2093缺参考表,P03 / missing,TRUE_POSITIVE,实际阅读独立原始输出各对应行；定位、字段与理由吻合；R04依样式保留待确认仍正确检出未引用,无,tests/results/t07-output-a.md
+T07-04,UNCITED,虚拟戊2094未引,none / R04,TRUE_POSITIVE,实际阅读独立原始输出各对应行；定位、字段与理由吻合；R04依样式保留待确认仍正确检出未引用,无,tests/results/t07-output-a.md
+T07-05,YEAR_SUFFIX,同年两篇未区分a/b,P05 / R05a/R05b,TRUE_POSITIVE,实际阅读独立原始输出各对应行；定位、字段与理由吻合；R04依样式保留待确认仍正确检出未引用,无,tests/results/t07-output-a.md
+T07-06,DOI_IDENTITY,doi-H指虚拟辛异题名,P06 / R06,TRUE_POSITIVE,实际阅读独立原始输出各对应行；定位、字段与理由吻合；R04依样式保留待确认仍正确检出未引用,无,tests/results/t07-output-a.md
+T07-C1,CONTROL,一致,P07 / R07,TRUE_NEGATIVE,实际阅读独立原始输出各对应行；定位、字段与理由吻合；R04依样式保留待确认仍正确检出未引用,无,tests/results/t07-output-a.md
+T07-C2,CONTROL,英文全名缩写等值,P08 / R08,TRUE_NEGATIVE,实际阅读独立原始输出各对应行；定位、字段与理由吻合；R04依样式保留待确认仍正确检出未引用,无,tests/results/t07-output-a.md
